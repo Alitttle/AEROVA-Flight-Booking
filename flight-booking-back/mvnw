@@ -1,0 +1,53 @@
+#!/bin/sh
+
+# ----------------------------------------------------------------------------
+# Maven Wrapper startup script
+# ----------------------------------------------------------------------------
+
+# OS specific support
+cygwin=false
+mingw=false
+case "$(uname)" in
+  CYGWIN*) cygwin=true ;;
+  MINGW*) mingw=true ;;
+esac
+
+if [ -z "$JAVA_HOME" ]; then
+  JAVA_HOME="C:/Program Files/Java/jdk-21"
+fi
+
+if $mingw; then
+  [ -n "$JAVA_HOME" ] && [ -d "$JAVA_HOME" ] \
+    && JAVA_HOME="$(cd "$JAVA_HOME" || exit 1; pwd)"
+fi
+
+JAVACMD="$JAVA_HOME/bin/java"
+
+if [ ! -x "$JAVACMD" ]; then
+  echo "Error: JAVA_HOME is not defined correctly." >&2
+  echo "  We cannot execute $JAVACMD" >&2
+  exit 1
+fi
+
+BASE_DIR="$(cd "$(dirname "$0")" || exit 1; pwd)"
+export MAVEN_PROJECTBASEDIR="$BASE_DIR"
+
+WRAPPER_JAR="$BASE_DIR/.mvn/wrapper/maven-wrapper.jar"
+
+if [ ! -f "$WRAPPER_JAR" ]; then
+  echo "Downloading Maven Wrapper..."
+  WRAPPER_URL="https://repo.maven.apache.org/maven2/org/apache/maven/wrapper/maven-wrapper/3.3.2/maven-wrapper-3.3.2.jar"
+  if command -v curl >/dev/null 2>&1; then
+    curl -sL "$WRAPPER_URL" -o "$WRAPPER_JAR" || { echo "Download failed"; exit 1; }
+  elif command -v wget >/dev/null 2>&1; then
+    wget -q "$WRAPPER_URL" -O "$WRAPPER_JAR" || { echo "Download failed"; exit 1; }
+  else
+    echo "Need curl or wget to download Maven Wrapper"
+    exit 1
+  fi
+fi
+
+exec "$JAVACMD" \
+  -classpath "$WRAPPER_JAR" \
+  "-Dmaven.multiModuleProjectDirectory=$BASE_DIR" \
+  org.apache.maven.wrapper.MavenWrapperMain "$@"

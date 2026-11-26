@@ -1,0 +1,15 @@
+{
+  "name": "flight-booking-regression",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "npm run test:api && npm run test:page && npm run test:locale",
+    "test:api": "node --test api.test.mjs",
+    "test:page": "node --test page.test.mjs",
+    "pretest:locale": "npm --prefix ../flight-booking-front run build -- --mode demo",
+    "test:locale": "node --test locale.test.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

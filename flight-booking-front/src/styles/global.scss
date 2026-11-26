@@ -1,0 +1,48 @@
+/**
+ * styles/global.scss - 全局样式文件
+ *
+ * 功能说明：
+ * - 全局 CSS Reset：清除浏览器默认的内外边距，统一使用 border-box 盒模型
+ * - 设置根元素（html, body, #app）的全局字体和背景色
+ * - 统一链接样式（去掉下划线、继承颜色）
+ * - 提供常用的页面布局工具类（.page-container、.card-list）
+ */
+
+/* -------- CSS Reset -------- */
+* {
+  margin: 0;              /* 清除所有元素默认外边距 */
+  padding: 0;             /* 清除所有元素默认内边距 */
+  box-sizing: border-box; /* 统一盒模型为 border-box，width/height 包含 border 和 padding */
+}
+
+/* -------- 根元素全局样式 -------- */
+html, body, #app {
+  height: 100%;           /* 确保应用占满整个视口高度 */
+  font-family: 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', Arial, sans-serif;  /* 中文优先字体栈 */
+  color: #333;            /* 默认文字颜色：深灰 */
+  background-color: #f5f7fa; /* 默认背景色：浅灰蓝，与 Element Plus 风格一致 */
+}
+
+/* -------- 链接样式重置 -------- */
+a {
+  text-decoration: none;  /* 去掉下划线 */
+  color: inherit;         /* 继承父元素文字颜色 */
+}
+
+/* -------- 工具类 -------- */
+
+/* 通用页面容器：适配顶部导航栏高度，限制最大宽度并居中 */
+.page-container {
+  min-height: calc(100vh - 60px);  /* 100vh 减去导航栏高度 60px */
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;                 /* 水平居中 */
+}
+
+/* 卡片列表布局：纵向排列，统一间距 */
+.card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;  /* 卡片之间的间距 */
+}

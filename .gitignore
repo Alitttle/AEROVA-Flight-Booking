@@ -1,0 +1,43 @@
+# ---------- 依赖与构建产物 ----------
+node_modules/
+dist/
+dist-ssr/
+target/
+*.class
+*.jar
+*.war
+
+# ---------- 本地数据库数据 ----------
+mysql_data/
+dump.rdb
+
+# ---------- 日志 ----------
+*.log
+logs/
+demo-error.log
+demo-start.log
+backend.log
+
+# ---------- 编辑器 / IDE ----------
+.idea/
+.vscode/
+*.iml
+.DS_Store
+*.suo
+*.sw?
+
+# ---------- 本地环境与临时文件 ----------
+*.local
+.env
+.env.local
+demo/*.log
+query
+start
+
+# ---------- 压缩包（体积大，不入库） ----------
+*.zip
+
+# ---------- 个人记录，不公开 ----------
+对话记录.md
+答辩准备.md
+.claude/

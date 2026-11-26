@@ -1,0 +1,50 @@
+:root {
+  --av-blue: #3867ff;
+  --av-violet: #8557f5;
+  --av-cyan: #20d6e5;
+  --av-coral: #ff648b;
+  --av-orange: #ffad45;
+  --av-mint: #22c99a;
+  --av-bg: #f5f7fc;
+  --av-surface: #fff;
+  --av-ink: #111827;
+  --av-text: #556178;
+  --av-border: #e6eaf2;
+  --av-brand: linear-gradient(120deg, #3867ff 0%, #8557f5 55%, #20d6e5 100%);
+  --av-cta: linear-gradient(120deg, #2855ed 0%, #704ef5 100%);
+  --av-radius: 22px;
+  --av-shadow: 0 12px 40px rgba(46, 65, 120, .08);
+  --el-color-primary: #3159e8;
+  --el-text-color-primary: var(--av-ink);
+  --el-text-color-regular: var(--av-text);
+  --el-font-family: Inter, 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+html, body, #app {
+  background: var(--av-bg);
+  color: var(--av-ink);
+  font-family: var(--el-font-family);
+}
+
+.page-container { max-width: 1280px; padding-inline: 32px; }
+.page-container .el-card { --el-card-border-radius: var(--av-radius); --el-card-border-color: var(--av-border); }
+.page-container .el-card.is-always-shadow { box-shadow: var(--av-shadow); }
+.page-container .el-button { border-radius: 11px; }
+.av-glass {
+  background: rgba(255,255,255,.78);
+  border: 1px solid rgba(255,255,255,.88);
+  border-radius: var(--av-radius);
+  box-shadow: var(--av-shadow);
+  backdrop-filter: blur(20px);
+}
+
+:focus-visible { outline: 2px solid #2246c7; outline-offset: 3px; }
+
+@media (max-width: 720px) {
+  .page-container { padding-inline: 20px; }
+  :root { --av-radius: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}
